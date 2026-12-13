@@ -115,13 +115,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
       {/* Header */}
-      <header className="w-full py-8 px-6 text-center bg-red-600">
-        <h1 className="text-5xl md:text-6xl font-bold text-white tracking-wide">
+      <header className="w-full py-8 px-6 text-center" style={{ backgroundColor: "#05386b" }}>
+        <h1 className="text-5xl md:text-6xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>
           МузПромптВайб
         </h1>
-        <p className="mt-3 text-lg text-white/80 tracking-wider">
+        <p className="mt-3 text-lg tracking-wider" style={{ color: "#8ee4af" }}>
           Музыка. Промпты. Вайб.
         </p>
       </header>
@@ -130,23 +130,24 @@ export default function App() {
       <main className="max-w-4xl mx-auto px-6 py-10">
         {/* 1. Информация о треке */}
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-black border-b-2 border-red-600 pb-2">
+          <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>
             Информация о треке
           </h2>
 
           {/* 1.1 Жанр */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Жанр</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Жанр</label>
             <div className="flex flex-wrap gap-2">
               {GENRE_OPTIONS.map((genre) => (
                 <button
                   key={genre}
                   onClick={() => toggleGenre(genre)}
-                  className={`px-4 py-2 rounded-full border text-sm font-medium transition-all ${
+                  className="px-4 py-2 rounded-full border text-sm font-medium transition-all"
+                  style={
                     genres.includes(genre)
-                      ? "bg-red-600 text-white border-red-600"
-                      : "bg-white text-black border-gray-300 hover:border-red-400"
-                  }`}
+                      ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" }
+                      : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }
+                  }
                 >
                   {genre}
                 </button>
@@ -156,25 +157,27 @@ export default function App() {
 
           {/* 1.2 Темп */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Темп (BPM)</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Темп (BPM)</label>
             <input
               type="number"
               min="1"
               value={tempo}
               onChange={(e) => handleTempoChange(e.target.value)}
               placeholder="Введите темп"
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+              className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none"
+              style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
             />
           </div>
 
           {/* 1.3 Тональность */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Тональность</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Тональность</label>
             <div className="flex items-center gap-3">
               <select
                 value={key}
                 onChange={(e) => setKey(e.target.value)}
-                className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+                className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white"
+                style={{ borderColor: "#8ee4af", color: "#05386b" }}
               >
                 <option value="">Выберите тональность</option>
                 {NOTES.map((note) => (
@@ -186,7 +189,8 @@ export default function App() {
               <select
                 value={keyMode}
                 onChange={(e) => setKeyMode(e.target.value)}
-                className="w-32 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+                className="w-32 px-4 py-2 border rounded-lg focus:outline-none bg-white"
+                style={{ borderColor: "#8ee4af", color: "#05386b" }}
               >
                 <option value="">—</option>
                 <option value="major">Major</option>
@@ -197,19 +201,20 @@ export default function App() {
 
           {/* 1.4 Размерность */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Размерность</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Размерность</label>
             <input
               type="text"
               value={timeSignature}
               onChange={(e) => setTimeSignature(e.target.value)}
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+              className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none"
+              style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
             />
           </div>
         </section>
 
         {/* 2. Инструменты */}
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-black border-b-2 border-red-600 pb-2">
+          <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>
             Инструменты
           </h2>
 
@@ -219,10 +224,11 @@ export default function App() {
                 <select
                   value={instrument.category}
                   onChange={(e) => updateInstrumentCategory(index, e.target.value)}
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white min-w-[150px]"
+                  className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]"
+                  style={{ borderColor: "#8ee4af", color: "#05386b" }}
                 >
                   <option value="">Категория</option>
-                  {INSTRUMENT_CATEGORIES.map((cat, i) => (
+                  {INSTRUMENT_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
                       {cat}
                     </option>
@@ -232,7 +238,8 @@ export default function App() {
                   value={instrument.subOption}
                   onChange={(e) => updateInstrumentSubOption(index, e.target.value)}
                   disabled={!instrument.category}
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white min-w-[150px] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px] disabled:opacity-50 disabled:cursor-not-allowed"
+                  style={{ borderColor: "#8ee4af", color: "#05386b" }}
                 >
                   <option value="">Подкатегория</option>
                   {instrument.category &&
@@ -249,7 +256,8 @@ export default function App() {
 
             <button
               onClick={addInstrument}
-              className="w-10 h-10 flex items-center justify-center rounded-full bg-red-600 text-white text-xl font-bold hover:bg-red-700 transition-colors self-start mt-1"
+              className="w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold transition-colors self-start mt-1"
+              style={{ backgroundColor: "#379683", color: "#edf5e1" }}
             >
               +
             </button>
@@ -258,17 +266,18 @@ export default function App() {
 
         {/* 3. Техники продакшена */}
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-black border-b-2 border-red-600 pb-2">
+          <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>
             Техники продакшена
           </h2>
 
           {/* 3.1 Запись */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Запись</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Запись</label>
             <select
               value={recording}
               onChange={(e) => setRecording(e.target.value)}
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+              className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white"
+              style={{ borderColor: "#8ee4af", color: "#05386b" }}
             >
               <option value="">Выберите запись</option>
               {RECORDING_OPTIONS.map((opt) => (
@@ -281,11 +290,12 @@ export default function App() {
 
           {/* 3.2 Методы */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Методы</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Методы</label>
             <select
               value={methods}
               onChange={(e) => setMethods(e.target.value)}
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+              className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white"
+              style={{ borderColor: "#8ee4af", color: "#05386b" }}
             >
               <option value="">Выберите метод</option>
               {METHODS_OPTIONS.map((opt) => (
@@ -299,17 +309,18 @@ export default function App() {
 
         {/* 4. Настроение и энергия */}
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-black border-b-2 border-red-600 pb-2">
+          <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>
             Настроение и энергия
           </h2>
 
           {/* 4.1 Основное настроение */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Основное настроение</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Основное настроение</label>
             <select
               value={mood}
               onChange={(e) => setMood(e.target.value)}
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+              className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white"
+              style={{ borderColor: "#8ee4af", color: "#05386b" }}
             >
               <option value="">Выберите настроение</option>
               {MOOD_OPTIONS.map((opt) => (
@@ -322,11 +333,12 @@ export default function App() {
 
           {/* 4.2 Уровень энергии */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Уровень энергии</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Уровень энергии</label>
             <select
               value={energy}
               onChange={(e) => setEnergy(e.target.value)}
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+              className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white"
+              style={{ borderColor: "#8ee4af", color: "#05386b" }}
             >
               <option value="">Выберите уровень</option>
               {ENERGY_OPTIONS.map((opt) => (
@@ -339,17 +351,18 @@ export default function App() {
 
           {/* 4.3 Характер (массив) */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Характер</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Характер</label>
             <div className="flex flex-wrap gap-2">
               {CHARACTER_OPTIONS.map((char) => (
                 <button
                   key={char}
                   onClick={() => toggleCharacter(char)}
-                  className={`px-4 py-2 rounded-full border text-sm font-medium transition-all ${
+                  className="px-4 py-2 rounded-full border text-sm font-medium transition-all"
+                  style={
                     character.includes(char)
-                      ? "bg-red-600 text-white border-red-600"
-                      : "bg-white text-black border-gray-300 hover:border-red-400"
-                  }`}
+                      ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" }
+                      : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }
+                  }
                 >
                   {char}
                 </button>
@@ -359,11 +372,12 @@ export default function App() {
 
           {/* 4.4 Атмосфера */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Атмосфера</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Атмосфера</label>
             <select
               value={atmosphere}
               onChange={(e) => setAtmosphere(e.target.value)}
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+              className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white"
+              style={{ borderColor: "#8ee4af", color: "#05386b" }}
             >
               <option value="">Выберите атмосферу</option>
               {ATMOSPHERE_OPTIONS.map((opt) => (
@@ -377,19 +391,20 @@ export default function App() {
 
         {/* 5. Структурные элементы */}
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 text-black border-b-2 border-red-600 pb-2">
+          <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>
             Структурные элементы
           </h2>
 
           {/* 5.1 Контекст */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2">Контекст</label>
+            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Контекст</label>
             <input
               type="text"
               value={context}
               onChange={(e) => setContext(e.target.value)}
               placeholder="Введите контекст"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+              className="w-full px-4 py-2 border rounded-lg focus:outline-none"
+              style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
             />
           </div>
 
@@ -400,7 +415,8 @@ export default function App() {
                 <select
                   value={el.element}
                   onChange={(e) => updateStructuralElement(index, e.target.value)}
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white min-w-[150px]"
+                  className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]"
+                  style={{ borderColor: "#8ee4af", color: "#05386b" }}
                 >
                   <option value="">Элемент</option>
                   {STRUCTURAL_OPTIONS.map((opt) => (
@@ -415,14 +431,16 @@ export default function App() {
                   onChange={(e) => updateStructuralDescription(index, e.target.value)}
                   disabled={!el.element}
                   placeholder="Описание"
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 min-w-[150px] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 border rounded-lg focus:outline-none min-w-[150px] disabled:opacity-50 disabled:cursor-not-allowed"
+                  style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
                 />
               </div>
             ))}
 
             <button
               onClick={addStructuralElement}
-              className="w-10 h-10 flex items-center justify-center rounded-full bg-red-600 text-white text-xl font-bold hover:bg-red-700 transition-colors self-start mt-1"
+              className="w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold transition-colors self-start mt-1"
+              style={{ backgroundColor: "#379683", color: "#edf5e1" }}
             >
               +
             </button>
@@ -431,7 +449,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="text-center py-8 text-gray-500 text-sm border-t border-gray-200">
+      <footer className="text-center py-8 text-sm" style={{ borderTop: "1px solid #8ee4af", color: "#05386b" }}>
         <p>© 2026 МузПромптВайб — Все права защищены</p>
       </footer>
     </div>
