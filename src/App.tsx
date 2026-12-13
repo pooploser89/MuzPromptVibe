@@ -39,6 +39,7 @@ export default function App() {
   const [genres, setGenres] = useState<string[]>([]);
   const [tempo, setTempo] = useState<string>("");
   const [key, setKey] = useState<string>("");
+  const [keyMode, setKeyMode] = useState<string>("");
   const [timeSignature, setTimeSignature] = useState<string>("4/4");
 
   // Инструменты
@@ -169,18 +170,29 @@ export default function App() {
           {/* 1.3 Тональность */}
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-2">Тональность</label>
-            <select
-              value={key}
-              onChange={(e) => setKey(e.target.value)}
-              className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
-            >
-              <option value="">Выберите тональность</option>
-              {NOTES.map((note) => (
-                <option key={note} value={note}>
-                  {note}
-                </option>
-              ))}
-            </select>
+            <div className="flex items-center gap-3">
+              <select
+                value={key}
+                onChange={(e) => setKey(e.target.value)}
+                className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+              >
+                <option value="">Выберите тональность</option>
+                {NOTES.map((note) => (
+                  <option key={note} value={note}>
+                    {note}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={keyMode}
+                onChange={(e) => setKeyMode(e.target.value)}
+                className="w-32 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 bg-white"
+              >
+                <option value="">—</option>
+                <option value="major">Major</option>
+                <option value="minor">Minor</option>
+              </select>
+            </div>
           </div>
 
           {/* 1.4 Размерность */}
