@@ -409,7 +409,6 @@ export default function App() {
         const name = inst.subOption || `инструмент_${i + 1}`;
         const obj: Record<string, string> = {};
         if (inst.category) obj.тип = inst.category;
-        if (inst.subOption) obj.характер = inst.subOption;
         instrumentsObj[name] = obj;
       }
     });
@@ -451,7 +450,7 @@ export default function App() {
     if (Object.keys(structural).length > 0) pseudoJson.структурные_элементы = structural;
     if (Object.keys(vocalObj).length > 0) pseudoJson.вокал = vocalObj;
 
-    return `Создай из этого псевдо-json промпт для генерации музыки.\n\n${JSON.stringify(pseudoJson, null, 2)}`;
+    return `Создай из этого псевдо-json промпты для генерации музыки на русском и английском. В ответе напиши только промпты, выведи их в отдельных полях с удобной кнопкой копирования.\n\n${JSON.stringify(pseudoJson, null, 2)}`;
   };
 
   const promptText = useMemo(() => buildPrompt(), [selectedGenres, tempo, key, keyMode, timeSignature, instruments, recording, methods, mood, energy, character, atmosphere, context, structuralElements, vocals]);
