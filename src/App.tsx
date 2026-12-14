@@ -470,7 +470,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
-      <header className="w-full py-6 px-6" style={{ backgroundColor: "#05386b" }}>
+      <header className="w-full py-6 px-6 md:px-40" style={{ backgroundColor: "#05386b" }}>
         <div className="max-w-4xl mx-auto flex items-center gap-5">
           <img src="/logo_mus.svg" alt="Логотип" className="w-20 h-20 md:w-40 md:h-40 flex-shrink-0" />
           <div>
@@ -488,7 +488,7 @@ export default function App() {
           <div className="mb-4">
             <div className="flex items-center gap-3 mb-2">
               <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Жанр</label>
-              {genreMessage && <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>{genreMessage}</span>}
+              {genreMessage && <span className="text-sm font-semibold not-italic" style={{ color: "#05386b" }}>{genreMessage}</span>}
             </div>
             <div className="flex flex-wrap gap-2">
               {GENRE_KEYS.map((genre) => (
@@ -608,7 +608,7 @@ export default function App() {
             <div className="mb-4 p-4 rounded-xl" style={{ backgroundColor: "#edf5e1", border: "1px solid #8ee4af" }}>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Методы</label>
-                <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>{methods.length}/4</span>
+                <span className="text-sm font-semibold not-italic" style={{ color: "#05386b" }}>{methods.length}/4</span>
               </div>
               <div className="flex flex-wrap gap-2 mb-3">
                 {METHODS_OPTIONS.map((opt) => (
@@ -660,7 +660,7 @@ export default function App() {
           <div className="mb-4">
             <div className="flex items-center justify-between mb-1">
               <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Характер</label>
-              <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>{character.length}/3</span>
+              <span className="text-sm font-semibold not-italic" style={{ color: "#05386b" }}>{character.length}/3</span>
             </div>
             <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Описательные прилагательные для вайба</p>
             <div className="flex flex-wrap gap-2">
