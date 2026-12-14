@@ -60,7 +60,7 @@ const GENRES_DATA: Record<string, GenreData> = {
 
 const GENRE_KEYS = Object.keys(GENRES_DATA);
 
-// Инструменты по жанрам
+// Инструменты
 interface InstrumentSubcategory {
   name: string;
   category: string;
@@ -153,7 +153,7 @@ const INSTRUMENT_SUBCATEGORIES: InstrumentSubcategory[] = [
   { name: "Индустриальные синтезаторы", category: M, description: "Мрачные электронные текстуры", genres: ["Метал и Тяжелая музыка"] },
 ];
 
-// Данные записей
+// Записи
 const RECORDING_OPTIONS: { name: string; description: string }[] = [
   { name: "Винтажная аналоговая запись", description: "Теплое, слегка «грязное» звучание 60-70-х" },
   { name: "Кристально чистая студийная запись", description: "Hi-fi, идеальный баланс" },
@@ -167,7 +167,7 @@ const RECORDING_OPTIONS: { name: string; description: string }[] = [
   { name: "Кинематографичная, оркестровая запись", description: "Масштабная, с глубоким динамическим диапазоном" },
 ];
 
-// Данные методов
+// Методы
 const METHODS_OPTIONS: { name: string; description: string }[] = [
   { name: "Динамический контраст", description: "Резкие переходы от очень тихих к очень громким частям" },
   { name: "Широкое стереопанорамирование", description: "Инструменты максимально разведены по левому и правому каналу" },
@@ -181,16 +181,73 @@ const METHODS_OPTIONS: { name: string; description: string }[] = [
   { name: "Пространственная реверберация (Hall/Plate)", description: "Ощущение огромного, объемного помещения" },
 ];
 
-// Временные данные
-const MOOD_OPTIONS = ["Настроение 1", "Настроение 2", "Настроение 3", "Настроение 4"];
-const ENERGY_OPTIONS = ["Энергия 1", "Энергия 2", "Энергия 3", "Энергия 4"];
-const CHARACTER_OPTIONS = ["Характер 1", "Характер 2", "Характер 3", "Характер 4"];
-const ATMOSPHERE_OPTIONS = ["Атмосфера 1", "Атмосфера 2", "Атмосфера 3", "Атмосфера 4"];
-const STRUCTURAL_OPTIONS = ["Элемент 1", "Элемент 2", "Элемент 3", "Элемент 4"];
+// Настроение и энергия
+const MOOD_OPTIONS: { name: string; description: string }[] = [
+  { name: "Меланхоличное и созерцательное", description: "Главная эмоция" },
+  { name: "Эпичное и триумфальное", description: "Главная эмоция" },
+  { name: "Мрачное, нуарное и тревожное", description: "Главная эмоция" },
+  { name: "Игривое, беззаботное и легкое", description: "Главная эмоция" },
+  { name: "Агрессивное, бунтарское и неистовое", description: "Главная эмоция" },
+  { name: "Романтичное, нежное и чувственное", description: "Главная эмоция" },
+  { name: "Ностальгическое и теплое", description: "Главная эмоция" },
+  { name: "Мистическое, загадочное и потустороннее", description: "Главная эмоция" },
+  { name: "Эйфорическое и вдохновляющее", description: "Главная эмоция" },
+  { name: "Холодное, отстраненное и футуристичное", description: "Главная эмоция" },
+];
 
-function getInstrumentSubOptions(categoryIndex: number): string[] {
-  return [`${categoryIndex + 1}.1`, `${categoryIndex + 1}.2`, `${categoryIndex + 1}.3`, `${categoryIndex + 1}.4`];
-}
+const ENERGY_OPTIONS: { name: string; description: string }[] = [
+  { name: "Низкий, медитативный и спокойный", description: "Как энергия ведет себя в треке" },
+  { name: "Умеренный, ровный и расслабленный (chill)", description: "Как энергия ведет себя в треке" },
+  { name: "Высокий, неуклонно нарастающий (крещендо)", description: "Как энергия ведет себя в треке" },
+  { name: "Взрывной, с резкими динамическими пиками и дропами", description: "Как энергия ведет себя в треке" },
+  { name: "Пульсирующий, гипнотический и монотонный", description: "Как энергия ведет себя в треке" },
+  { name: "Агрессивный, хаотичный и сбивчивый", description: "Как энергия ведет себя в треке" },
+  { name: "Волнообразный (плавное чередование спокойных куплетов и мощных припевов)", description: "Как энергия ведет себя в треке" },
+  { name: "Легкий, воздушный и парящий (без тяжелых низких частот)", description: "Как энергия ведет себя в треке" },
+  { name: "Напряженный, сдерживаемый, готовый к взрыву", description: "Как энергия ведет себя в треке" },
+  { name: "Масштабно-грандиозный на протяжении всего трека (без спадов)", description: "Как энергия ведет себя в треке" },
+];
+
+const CHARACTER_OPTIONS: { name: string; description: string }[] = [
+  { name: "Кинематографичный", description: "Описательные прилагательные для вайба" },
+  { name: "Гимновый (anthemic, стадионный)", description: "Описательные прилагательные для вайба" },
+  { name: "Интимный и камерный", description: "Описательные прилагательные для вайба" },
+  { name: "Грубоватый (gritty) и сырой", description: "Описательные прилагательные для вайба" },
+  { name: "Полированный и радиоформатный", description: "Описательные прилагательные для вайба" },
+  { name: "Экспериментальный и авангардный", description: "Описательные прилагательные для вайба" },
+  { name: "Танцевальный и грувовый (groovy)", description: "Описательные прилагательные для вайба" },
+  { name: "Мотивационный и воодушевляющий", description: "Описательные прилагательные для вайба" },
+  { name: "Социально-ориентированный и протестный", description: "Описательные прилагательные для вайба" },
+  { name: "Сказочный, волшебный или сюрреалистичный", description: "Описательные прилагательные для вайба" },
+];
+
+const ATMOSPHERE_OPTIONS: { name: string; description: string }[] = [
+  { name: "Дымная, нуарная обстановка маленького городка, где витают слухи", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Ощущение ночной поездки по пустой трассе под неоновыми огнями", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Солнечное утро на побережье, запах моря и легкого бриза", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Мрачный, заброшенный индустриальный склад с эхом капель", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Эпичное поле битвы перед решающей, неизбежной схваткой", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Уютная комната с камином, мягкий свет и запах старой бумаги", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Футуристический киберпанк-город под проливным кислотным дождем", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Затерянный в густом тумане древний, мистический лес", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Переполненный энергией и пылью летний музыкальный фестиваль", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+  { name: "Абстрактное космическое пространство, полное чувство невесомости и тишины", description: "Короткая визуальная или сенсорная зарисовка сцены" },
+];
+
+// Структурные элементы
+const STRUCTURAL_ELEMENTS = [
+  { key: "intro", name: "Вступление" },
+  { key: "verse", name: "Куплет" },
+  { key: "chorus", name: "Припев" },
+  { key: "bridge", name: "Переходная часть" },
+  { key: "outro", name: "Финал" },
+];
+
+// Вокал
+const VOCAL_GENDER = ["мужской", "женский", "дуэт (м/ж)", "дуэт (м/м или ж/ж)", "хор", "детский"];
+const VOCAL_TIMBRE = ["хриплый / с хрипотцой", "бархатный", "воздушный / эфирный", "пронзительный", "глубокий (бас/баритон)", "высокий (тенор/сопрано)", "с придыханием", "зернистый"];
+const VOCAL_MANNER = ["речитатив", "плавное легато", "эмоциональный надрыв", "шёпот", "скрим / гроул", "разговорная подача", "энергичная скандировка", "мелизматичная (с украшениями)"];
+const VOCAL_EFFECTS = ["двойное дублирование (double tracking)", "легкий автотюн", "агрессивный автотюн (T-Pain style)", "широкая реверберация (hall/plate)", "эффект телефона (band-pass filter)", "вокальный дисторшн", "эхо (delay)", "хорус"];
 
 interface SelectedGenre {
   genre: string;
@@ -208,6 +265,13 @@ interface StructuralElement {
   description: string;
 }
 
+interface Vocal {
+  gender: string;
+  timbre: string;
+  manner: string;
+  effects: string;
+}
+
 function getGenreMessage(count: number): string {
   if (count === 0) return "";
   if (count <= 2) return "Отлично!";
@@ -217,34 +281,24 @@ function getGenreMessage(count: number): string {
 }
 
 export default function App() {
-  // Информация о треке
   const [selectedGenres, setSelectedGenres] = useState<SelectedGenre[]>([]);
   const [tempo, setTempo] = useState<string>("");
   const [key, setKey] = useState<string>("");
   const [keyMode, setKeyMode] = useState<string>("");
   const [timeSignature, setTimeSignature] = useState<string>("4/4");
-
-  // Инструменты
   const [instruments, setInstruments] = useState<Instrument[]>([]);
-
-  // Техники продакшена
   const [recording, setRecording] = useState<string>("");
   const [methods, setMethods] = useState<string[]>([]);
-
-  // Настроение и энергия
   const [mood, setMood] = useState<string>("");
   const [energy, setEnergy] = useState<string>("");
   const [character, setCharacter] = useState<string[]>([]);
   const [atmosphere, setAtmosphere] = useState<string>("");
-
-  // Структурные элементы
   const [context, setContext] = useState<string>("");
   const [structuralElements, setStructuralElements] = useState<StructuralElement[]>([]);
-
-  // Копирование
+  const [showVocal, setShowVocal] = useState<boolean>(false);
+  const [vocals, setVocals] = useState<Vocal[]>([]);
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Жанры
   const toggleGenre = (genre: string) => {
     setSelectedGenres((prev) => {
       const exists = prev.find((g) => g.genre === genre);
@@ -265,12 +319,9 @@ export default function App() {
     if (value === "" || (/^\d+$/.test(value) && parseInt(value) > 0)) setTempo(value);
   };
 
-  // Инструменты — получение подкатегорий с сортировкой
   const getSubcategoriesForCategory = (category: string): InstrumentSubcategory[] => {
     const selectedGenreNames = selectedGenres.map((g) => g.genre);
     const filtered = INSTRUMENT_SUBCATEGORIES.filter((sub) => sub.category === category);
-
-    // Сортируем: желательные (совпадающие с выбранными жанрами) первыми
     return filtered.sort((a, b) => {
       const aDesired = a.genres.some((g) => selectedGenreNames.includes(g));
       const bDesired = b.genres.some((g) => selectedGenreNames.includes(g));
@@ -285,9 +336,7 @@ export default function App() {
     return sub.genres.some((g) => selectedGenreNames.includes(g));
   };
 
-  const addInstrument = () => {
-    setInstruments([...instruments, { category: "", subOption: "" }]);
-  };
+  const addInstrument = () => setInstruments([...instruments, { category: "", subOption: "" }]);
 
   const updateInstrumentCategory = (index: number, category: string) => {
     const updated = [...instruments];
@@ -301,12 +350,14 @@ export default function App() {
     setInstruments(updated);
   };
 
-  // Характер
   const toggleCharacter = (char: string) => {
-    setCharacter((prev) => prev.includes(char) ? prev.filter((c) => c !== char) : [...prev, char]);
+    setCharacter((prev) => {
+      if (prev.includes(char)) return prev.filter((c) => c !== char);
+      if (prev.length >= 3) return prev;
+      return [...prev, char];
+    });
   };
 
-  // Методы (макс 4)
   const toggleMethod = (method: string) => {
     setMethods((prev) => {
       if (prev.includes(method)) return prev.filter((m) => m !== method);
@@ -315,10 +366,7 @@ export default function App() {
     });
   };
 
-  // Структурные элементы
-  const addStructuralElement = () => {
-    setStructuralElements([...structuralElements, { element: "", description: "" }]);
-  };
+  const addStructuralElement = () => setStructuralElements([...structuralElements, { element: "", description: "" }]);
 
   const updateStructuralElement = (index: number, element: string) => {
     const updated = [...structuralElements];
@@ -332,11 +380,16 @@ export default function App() {
     setStructuralElements(updated);
   };
 
-  // Формирование JSON (только заполненные поля)
+  const addVocal = () => setVocals([...vocals, { gender: "", timbre: "", manner: "", effects: "" }]);
+
+  const updateVocal = (index: number, field: keyof Vocal, value: string) => {
+    const updated = [...vocals];
+    updated[index] = { ...updated[index], [field]: value };
+    setVocals(updated);
+  };
+
   const buildPrompt = (): string => {
     const infoTrack: Record<string, unknown> = {};
-
-    // Жанры
     if (selectedGenres.length > 0) {
       infoTrack.жанр = selectedGenres.map((sg) => {
         const obj: Record<string, string> = { название: sg.genre };
@@ -348,38 +401,46 @@ export default function App() {
     if (tempo) infoTrack.темп = tempo;
     const tonality = key ? (keyMode ? `${key} ${keyMode}` : key) : "";
     if (tonality) infoTrack.тональность = tonality;
-    if (timeSignature && timeSignature !== "4/4") infoTrack.размерность = timeSignature;
-    else if (timeSignature) infoTrack.размерность = timeSignature;
+    if (timeSignature) infoTrack.размерность = timeSignature;
 
-    // Инструменты
     const instrumentsObj: Record<string, Record<string, string>> = {};
     instruments.forEach((inst, i) => {
       if (inst.category || inst.subOption) {
         const name = inst.subOption || `инструмент_${i + 1}`;
         const obj: Record<string, string> = {};
-        if (inst.category) obj.категория = inst.category;
-        if (inst.subOption) obj.подкатегория = inst.subOption;
+        if (inst.category) obj.тип = inst.category;
+        if (inst.subOption) obj.характер = inst.subOption;
         instrumentsObj[name] = obj;
       }
     });
 
-    // Техники
     const techniques: Record<string, unknown> = {};
     if (recording) techniques.запись = recording;
     if (methods.length > 0) techniques.методы = methods;
 
-    // Настроение
     const moodEnergy: Record<string, unknown> = {};
     if (mood) moodEnergy.основное_настроение = mood;
     if (energy) moodEnergy.уровень_энергии = energy;
     if (character.length > 0) moodEnergy.характер = character;
     if (atmosphere) moodEnergy.атмосфера = atmosphere;
 
-    // Структурные элементы
     const structural: Record<string, string> = {};
     if (context) structural.контекст = context;
     structuralElements.forEach((el) => {
       if (el.element) structural[el.element] = el.description;
+    });
+
+    const vocalObj: Record<string, Record<string, string>> = {};
+    vocals.forEach((v, i) => {
+      if (v.gender || v.timbre || v.manner || v.effects) {
+        const name = `вокал_${i + 1}`;
+        const obj: Record<string, string> = {};
+        if (v.gender) obj.пол = v.gender;
+        if (v.timbre) obj.тембр = v.timbre;
+        if (v.manner) obj.манера_исполнения = v.manner;
+        if (v.effects) obj.обработка_и_эффекты = v.effects;
+        vocalObj[name] = obj;
+      }
     });
 
     const pseudoJson: Record<string, unknown> = {};
@@ -388,11 +449,12 @@ export default function App() {
     if (Object.keys(techniques).length > 0) pseudoJson.техники_продакшена = techniques;
     if (Object.keys(moodEnergy).length > 0) pseudoJson.настроение_и_энергия = moodEnergy;
     if (Object.keys(structural).length > 0) pseudoJson.структурные_элементы = structural;
+    if (Object.keys(vocalObj).length > 0) pseudoJson.вокал = vocalObj;
 
     return `Создай из этого псевдо-json промпт для генерации музыки.\n\n${JSON.stringify(pseudoJson, null, 2)}`;
   };
 
-  const promptText = useMemo(() => buildPrompt(), [selectedGenres, tempo, key, keyMode, timeSignature, instruments, recording, methods, mood, energy, character, atmosphere, context, structuralElements]);
+  const promptText = useMemo(() => buildPrompt(), [selectedGenres, tempo, key, keyMode, timeSignature, instruments, recording, methods, mood, energy, character, atmosphere, context, structuralElements, vocals]);
 
   const handleCopy = async () => {
     try {
@@ -406,21 +468,8 @@ export default function App() {
 
   const genreMessage = getGenreMessage(selectedGenres.length);
 
-  // Найти описание подкатегории инструмента
-  const getSubcategoryDescription = (name: string): string => {
-    const found = INSTRUMENT_SUBCATEGORIES.find((s) => s.name === name);
-    return found ? found.description : "";
-  };
-
-  // Найти описание записи
-  const getRecordingDescription = (name: string): string => {
-    const found = RECORDING_OPTIONS.find((r) => r.name === name);
-    return found ? found.description : "";
-  };
-
   return (
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
-      {/* Header */}
       <header className="w-full py-6 px-6 md:px-40" style={{ backgroundColor: "#05386b" }}>
         <div className="max-w-4xl mx-auto flex items-center gap-5">
           <img src="/logo_mus.svg" alt="Логотип" className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0" />
@@ -431,13 +480,11 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="max-w-4xl mx-auto px-6 py-10">
         {/* 1. Информация о треке */}
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>Информация о треке</h2>
 
-          {/* Жанр */}
           <div className="mb-4">
             <div className="flex items-center gap-3 mb-2">
               <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Жанр</label>
@@ -487,13 +534,11 @@ export default function App() {
             })}
           </div>
 
-          {/* Темп */}
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Темп (BPM)</label>
             <input type="number" min="1" value={tempo} onChange={(e) => handleTempoChange(e.target.value)} placeholder="Введите темп" className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none" style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }} />
           </div>
 
-          {/* Тональность */}
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Тональность</label>
             <div className="flex items-center gap-3">
@@ -509,7 +554,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Размерность */}
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Размерность</label>
             <input type="text" value={timeSignature} onChange={(e) => setTimeSignature(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none" style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }} />
@@ -526,48 +570,22 @@ export default function App() {
               const selectedSub = INSTRUMENT_SUBCATEGORIES.find((s) => s.name === instrument.subOption);
               return (
                 <div key={index} className="flex flex-col gap-2">
-                  <select
-                    value={instrument.category}
-                    onChange={(e) => updateInstrumentCategory(index, e.target.value)}
-                    className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[180px]"
-                    style={{ borderColor: "#8ee4af", color: "#05386b" }}
-                  >
+                  <select value={instrument.category} onChange={(e) => updateInstrumentCategory(index, e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[180px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                     <option value="">Категория</option>
                     {INSTRUMENT_CATEGORIES.map((cat) => <option key={cat} value={cat}>{cat}</option>)}
                   </select>
-                  <select
-                    value={instrument.subOption}
-                    onChange={(e) => updateInstrumentSubOption(index, e.target.value)}
-                    disabled={!instrument.category}
-                    className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[180px] disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ borderColor: "#8ee4af", color: "#05386b" }}
-                  >
+                  <select value={instrument.subOption} onChange={(e) => updateInstrumentSubOption(index, e.target.value)} disabled={!instrument.category} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[180px] disabled:opacity-50 disabled:cursor-not-allowed" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                     <option value="">Подкатегория</option>
                     {subcategories.map((sub) => {
                       const desired = isSubcategoryDesired(sub);
-                      return (
-                        <option key={sub.name} value={sub.name}>
-                          {desired ? `★ ${sub.name}` : sub.name}
-                        </option>
-                      );
+                      return <option key={sub.name} value={sub.name}>{desired ? `★ ${sub.name}` : sub.name}</option>;
                     })}
                   </select>
-                  {selectedSub && (
-                    <p className="text-xs mt-1 max-w-[200px]" style={{ color: "#379683" }}>
-                      {selectedSub.description}
-                    </p>
-                  )}
+                  {selectedSub && <p className="text-xs mt-1 max-w-[200px]" style={{ color: "#379683" }}>{selectedSub.description}</p>}
                 </div>
               );
             })}
-
-            <button
-              onClick={addInstrument}
-              className="w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold transition-colors self-start mt-1"
-              style={{ backgroundColor: "#379683", color: "#edf5e1" }}
-            >
-              +
-            </button>
+            <button onClick={addInstrument} className="w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold transition-colors self-start mt-1" style={{ backgroundColor: "#379683", color: "#edf5e1" }}>+</button>
           </div>
         </section>
 
@@ -575,28 +593,17 @@ export default function App() {
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>Техники продакшена</h2>
 
-          {/* Запись */}
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Запись</label>
             <div className="flex items-start gap-3">
-              <select
-                value={recording}
-                onChange={(e) => setRecording(e.target.value)}
-                className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white"
-                style={{ borderColor: "#8ee4af", color: "#05386b" }}
-              >
+              <select value={recording} onChange={(e) => setRecording(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                 <option value="">Выберите запись</option>
                 {RECORDING_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
               </select>
-              {recording && (
-                <p className="text-sm pt-2 max-w-md" style={{ color: "#379683" }}>
-                  {getRecordingDescription(recording)}
-                </p>
-              )}
+              {recording && <p className="text-sm pt-2 max-w-md" style={{ color: "#379683" }}>{RECORDING_OPTIONS.find((r) => r.name === recording)?.description}</p>}
             </div>
           </div>
 
-          {/* Методы */}
           {recording && (
             <div className="mb-4 p-4 rounded-xl" style={{ backgroundColor: "#edf5e1", border: "1px solid #8ee4af" }}>
               <div className="flex items-center justify-between mb-2">
@@ -610,11 +617,7 @@ export default function App() {
                     onClick={() => toggleMethod(opt.name)}
                     disabled={!methods.includes(opt.name) && methods.length >= 4}
                     className="px-4 py-2 rounded-full border text-sm font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-                    style={
-                      methods.includes(opt.name)
-                        ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" }
-                        : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }
-                    }
+                    style={methods.includes(opt.name) ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" } : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }}
                   >
                     {opt.name}
                   </button>
@@ -624,11 +627,7 @@ export default function App() {
                 <div className="mt-2">
                   {methods.map((m) => {
                     const found = METHODS_OPTIONS.find((o) => o.name === m);
-                    return found ? (
-                      <p key={m} className="text-xs mb-1" style={{ color: "#379683" }}>
-                        <span className="font-semibold" style={{ color: "#05386b" }}>{found.name}:</span> {found.description}
-                      </p>
-                    ) : null;
+                    return found ? <p key={m} className="text-xs mb-1" style={{ color: "#379683" }}><span className="font-semibold" style={{ color: "#05386b" }}>{found.name}:</span> {found.description}</p> : null;
                   })}
                 </div>
               )}
@@ -641,46 +640,50 @@ export default function App() {
           <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>Настроение и энергия</h2>
 
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Основное настроение</label>
+            <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Основное настроение</label>
+            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Главная эмоция</p>
             <select value={mood} onChange={(e) => setMood(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите настроение</option>
-              {MOOD_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+              {MOOD_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
             </select>
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Уровень энергии</label>
+            <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Уровень энергии</label>
+            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Как энергия ведет себя в треке</p>
             <select value={energy} onChange={(e) => setEnergy(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите уровень</option>
-              {ENERGY_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+              {ENERGY_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
             </select>
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Характер</label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Характер</label>
+              <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>{character.length}/3</span>
+            </div>
+            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Описательные прилагательные для вайба</p>
             <div className="flex flex-wrap gap-2">
               {CHARACTER_OPTIONS.map((char) => (
                 <button
-                  key={char}
-                  onClick={() => toggleCharacter(char)}
-                  className="px-4 py-2 rounded-full border text-sm font-medium transition-all"
-                  style={
-                    character.includes(char)
-                      ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" }
-                      : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }
-                  }
+                  key={char.name}
+                  onClick={() => toggleCharacter(char.name)}
+                  disabled={!character.includes(char.name) && character.length >= 3}
+                  className="px-4 py-2 rounded-full border text-sm font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  style={character.includes(char.name) ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" } : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }}
                 >
-                  {char}
+                  {char.name}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Атмосфера</label>
+            <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Атмосфера</label>
+            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Короткая визуальная или сенсорная зарисовка сцены</p>
             <select value={atmosphere} onChange={(e) => setAtmosphere(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите атмосферу</option>
-              {ATMOSPHERE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+              {ATMOSPHERE_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
             </select>
           </div>
         </section>
@@ -690,7 +693,10 @@ export default function App() {
           <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>Структурные элементы</h2>
 
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Контекст</label>
+            <div className="flex items-center gap-3 mb-2">
+              <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Контекст</label>
+              <span className="text-xs" style={{ color: "#8ee4af" }}>Краткое резюме развития всего трека</span>
+            </div>
             <input type="text" value={context} onChange={(e) => setContext(e.target.value)} placeholder="Введите контекст" className="w-full px-4 py-2 border rounded-lg focus:outline-none" style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }} />
           </div>
 
@@ -699,13 +705,54 @@ export default function App() {
               <div key={index} className="flex flex-col gap-2">
                 <select value={el.element} onChange={(e) => updateStructuralElement(index, e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                   <option value="">Элемент</option>
-                  {STRUCTURAL_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                  {STRUCTURAL_ELEMENTS.map((opt) => <option key={opt.key} value={opt.key}>{opt.name}</option>)}
                 </select>
                 <input type="text" value={el.description} onChange={(e) => updateStructuralDescription(index, e.target.value)} disabled={!el.element} placeholder="Описание" className="px-4 py-2 border rounded-lg focus:outline-none min-w-[150px] disabled:opacity-50 disabled:cursor-not-allowed" style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }} />
               </div>
             ))}
             <button onClick={addStructuralElement} className="w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold transition-colors self-start mt-1" style={{ backgroundColor: "#379683", color: "#edf5e1" }}>+</button>
           </div>
+        </section>
+
+        {/* 6. Вокал */}
+        <section className="mb-10">
+          <div className="flex items-center gap-4 mb-4 pb-2" style={{ borderBottom: "2px solid #379683" }}>
+            <h2 className="text-2xl font-bold" style={{ color: "#05386b" }}>Вокал?</h2>
+            <button
+              onClick={() => setShowVocal(!showVocal)}
+              className="px-4 py-2 rounded-full border text-sm font-medium transition-all"
+              style={showVocal ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" } : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }}
+            >
+              {showVocal ? "Да ✓" : "Да"}
+            </button>
+          </div>
+
+          {showVocal && (
+            <div className="flex flex-wrap items-start gap-4">
+              {vocals.map((vocal, index) => (
+                <div key={index} className="flex flex-col gap-2 p-4 rounded-xl" style={{ backgroundColor: "#edf5e1", border: "1px solid #8ee4af" }}>
+                  <p className="text-xs font-semibold mb-1" style={{ color: "#05386b" }}>Вокал {index + 1}</p>
+                  <select value={vocal.gender} onChange={(e) => updateVocal(index, "gender", e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+                    <option value="">Пол</option>
+                    {VOCAL_GENDER.map((g) => <option key={g} value={g}>{g}</option>)}
+                  </select>
+                  <select value={vocal.timbre} onChange={(e) => updateVocal(index, "timbre", e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+                    <option value="">Тембр</option>
+                    {VOCAL_TIMBRE.map((t) => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                  <select value={vocal.manner} onChange={(e) => updateVocal(index, "manner", e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+                    <option value="">Манера исполнения</option>
+                    {VOCAL_MANNER.map((m) => <option key={m} value={m}>{m}</option>)}
+                  </select>
+                  <select value={vocal.effects} onChange={(e) => updateVocal(index, "effects", e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+                    <option value="">Обработка и эффекты</option>
+                    {VOCAL_EFFECTS.map((ef) => <option key={ef} value={ef}>{ef}</option>)}
+                  </select>
+                </div>
+              ))}
+              <button onClick={addVocal} className="w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold transition-colors self-start mt-1" style={{ backgroundColor: "#379683", color: "#edf5e1" }}>+</button>
+            </div>
+          )}
         </section>
       </main>
 
@@ -714,21 +761,29 @@ export default function App() {
         <div className="flex gap-4 items-stretch">
           <button
             onClick={handleCopy}
-            className="flex-1 py-8 text-3xl md:text-4xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="py-4 px-8 text-2xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98]"
             style={{ backgroundColor: "#05386b", color: "#edf5e1" }}
           >
             {copied ? "✓ Скопировано!" : "Вжух!"}
           </button>
-          <div
-            className="w-80 md:w-96 rounded-2xl p-4 overflow-auto max-h-[300px] text-xs font-mono whitespace-pre-wrap"
-            style={{ backgroundColor: "#edf5e1", color: "#05386b", border: "2px solid #379683" }}
-          >
-            {promptText}
+          <div className="flex-1 rounded-2xl overflow-hidden flex flex-col" style={{ backgroundColor: "#edf5e1", border: "2px solid #379683" }}>
+            <div className="flex items-center justify-between px-4 py-2" style={{ backgroundColor: "#379683" }}>
+              <span className="text-sm font-semibold" style={{ color: "#edf5e1" }}>Предпросмотр JSON</span>
+              <button
+                onClick={handleCopy}
+                className="px-3 py-1 rounded text-xs font-semibold transition-all hover:opacity-80"
+                style={{ backgroundColor: "#edf5e1", color: "#05386b" }}
+              >
+                {copied ? "✓ Скопировано" : "Копировать"}
+              </button>
+            </div>
+            <div className="flex-1 p-4 overflow-auto max-h-[400px] text-xs font-mono whitespace-pre-wrap" style={{ color: "#05386b" }}>
+              {promptText}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="text-center py-8 text-sm" style={{ borderTop: "1px solid #8ee4af", color: "#05386b" }}>
         <p>© 2026 МузПромптВайб — Все права не права</p>
       </footer>
