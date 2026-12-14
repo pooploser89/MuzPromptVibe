@@ -311,20 +311,20 @@ export default function App() {
       <main className="max-w-4xl mx-auto px-6 py-10">
         {/* 1. Информация о треке */}
         <section className="mb-10">
-          <div className="flex items-center gap-3 mb-4 pb-2" style={{ borderBottom: "2px solid #379683" }}>
-            <h2 className="text-2xl font-bold" style={{ color: "#05386b" }}>
-              Информация о треке
-            </h2>
-            {genreMessage && (
-              <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>
-                {genreMessage}
-              </span>
-            )}
-          </div>
+          <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>
+            Информация о треке
+          </h2>
 
           {/* 1.1 Жанр */}
           <div className="mb-4">
-            <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Жанр</label>
+            <div className="flex items-center gap-3 mb-2">
+              <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Жанр</label>
+              {genreMessage && (
+                <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>
+                  {genreMessage}
+                </span>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
               {GENRE_KEYS.map((genre) => (
                 <button
@@ -702,7 +702,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="text-center py-8 text-sm" style={{ borderTop: "1px solid #8ee4af", color: "#05386b" }}>
-        <p>© 2026 МузПромптВайб — Все права защищены</p>
+        <p>© 2026 МузПромптВайб — Все права не права</p>
       </footer>
     </div>
   );
