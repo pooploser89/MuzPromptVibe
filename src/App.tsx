@@ -470,8 +470,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
-      <header className="w-full py-6 px-6 md:px-40" style={{ backgroundColor: "#05386b" }}>
-        <div className="max-w-4xl mx-auto flex items-center gap-5">
+      <header className="max-w-4xl mx-auto py-6 px-6" style={{ backgroundColor: "#05386b" }}>
+        <div className="flex items-center gap-5">
           <img src="/logo_mus.svg" alt="Логотип" className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0" />
           <div>
             <h1 className="text-3xl md:text-5xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>МузПромптВайб</h1>
@@ -512,7 +512,7 @@ export default function App() {
               return (
                 <div key={sg.genre} className="mt-4 p-4 rounded-xl" style={{ backgroundColor: "#edf5e1", border: "1px solid #8ee4af" }}>
                   <h4 className="font-bold text-base mb-1" style={{ color: "#05386b" }}>{sg.genre}</h4>
-                  <p className="text-sm mb-3" style={{ color: "#379683" }}>{data.description}</p>
+                  <p className="text-sm mb-3 italic font-normal" style={{ color: "#05386b" }}>{data.description}</p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <div className="flex-1">
                       <label className="block text-xs font-semibold mb-1" style={{ color: "#05386b" }}>Основные</label>
@@ -581,7 +581,7 @@ export default function App() {
                       return <option key={sub.name} value={sub.name}>{desired ? `★ ${sub.name}` : sub.name}</option>;
                     })}
                   </select>
-                  {selectedSub && <p className="text-xs mt-1 max-w-[200px]" style={{ color: "#379683" }}>{selectedSub.description}</p>}
+                  {selectedSub && <p className="text-xs mt-1 max-w-[200px] italic font-normal" style={{ color: "#05386b" }}>{selectedSub.description}</p>}
                 </div>
               );
             })}
@@ -600,7 +600,7 @@ export default function App() {
                 <option value="">Выберите запись</option>
                 {RECORDING_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
               </select>
-              {recording && <p className="text-sm pt-2 max-w-md" style={{ color: "#379683" }}>{RECORDING_OPTIONS.find((r) => r.name === recording)?.description}</p>}
+              {recording && <p className="text-sm pt-2 max-w-md italic font-normal" style={{ color: "#05386b" }}>{RECORDING_OPTIONS.find((r) => r.name === recording)?.description}</p>}
             </div>
           </div>
 
@@ -627,7 +627,7 @@ export default function App() {
                 <div className="mt-2">
                   {methods.map((m) => {
                     const found = METHODS_OPTIONS.find((o) => o.name === m);
-                    return found ? <p key={m} className="text-xs mb-1" style={{ color: "#379683" }}><span className="font-semibold" style={{ color: "#05386b" }}>{found.name}:</span> {found.description}</p> : null;
+                    return found ? <p key={m} className="text-xs mb-1 italic font-normal" style={{ color: "#05386b" }}><span className="font-semibold not-italic" style={{ color: "#05386b" }}>{found.name}:</span> {found.description}</p> : null;
                   })}
                 </div>
               )}
@@ -641,7 +641,7 @@ export default function App() {
 
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Основное настроение</label>
-            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Главная эмоция</p>
+            <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Главная эмоция</p>
             <select value={mood} onChange={(e) => setMood(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите настроение</option>
               {MOOD_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
@@ -650,7 +650,7 @@ export default function App() {
 
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Уровень энергии</label>
-            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Как энергия ведет себя в треке</p>
+            <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Как энергия ведет себя в треке</p>
             <select value={energy} onChange={(e) => setEnergy(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите уровень</option>
               {ENERGY_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
@@ -662,7 +662,7 @@ export default function App() {
               <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Характер</label>
               <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>{character.length}/3</span>
             </div>
-            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Описательные прилагательные для вайба</p>
+            <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Описательные прилагательные для вайба</p>
             <div className="flex flex-wrap gap-2">
               {CHARACTER_OPTIONS.map((char) => (
                 <button
@@ -680,7 +680,7 @@ export default function App() {
 
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Атмосфера</label>
-            <p className="text-xs mb-2" style={{ color: "#8ee4af" }}>Короткая визуальная или сенсорная зарисовка сцены</p>
+            <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Короткая визуальная или сенсорная зарисовка сцены</p>
             <select value={atmosphere} onChange={(e) => setAtmosphere(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите атмосферу</option>
               {ATMOSPHERE_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
@@ -695,7 +695,7 @@ export default function App() {
           <div className="mb-4">
             <div className="flex items-center gap-3 mb-2">
               <label className="text-sm font-semibold" style={{ color: "#05386b" }}>Контекст</label>
-              <span className="text-xs" style={{ color: "#8ee4af" }}>Краткое резюме развития всего трека</span>
+              <span className="text-xs italic font-normal" style={{ color: "#05386b" }}>Краткое резюме развития всего трека</span>
             </div>
             <input type="text" value={context} onChange={(e) => setContext(e.target.value)} placeholder="Введите контекст" className="w-full px-4 py-2 border rounded-lg focus:outline-none" style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }} />
           </div>
@@ -758,15 +758,15 @@ export default function App() {
 
       {/* Кнопка Вжух + Превью */}
       <section className="max-w-4xl mx-auto px-6 pb-10">
-        <div className="flex gap-4 items-stretch">
+        <div className="flex flex-col md:flex-row gap-4">
           <button
             onClick={handleCopy}
-            className="py-4 px-8 text-2xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full md:w-[100px] md:h-[60px] text-xl md:text-2xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] self-start"
             style={{ backgroundColor: "#05386b", color: "#edf5e1" }}
           >
-            {copied ? "✓ Скопировано!" : "Вжух!"}
+            {copied ? "✓" : "Вжух!"}
           </button>
-          <div className="flex-1 rounded-2xl overflow-hidden flex flex-col" style={{ backgroundColor: "#edf5e1", border: "2px solid #379683" }}>
+          <div className="w-full md:flex-1 rounded-2xl overflow-hidden flex flex-col" style={{ backgroundColor: "#edf5e1", border: "2px solid #379683" }}>
             <div className="flex items-center justify-between px-4 py-2" style={{ backgroundColor: "#379683" }}>
               <span className="text-sm font-semibold" style={{ color: "#edf5e1" }}>Предпросмотр JSON</span>
               <button
