@@ -204,10 +204,83 @@ export default function App() {
     setStructuralElements(updated);
   };
 
+  // Формирование промпта
+  const buildPrompt = (): string => {
+    // Собираем жанры
+    const genresArr = selectedGenres.map((sg) => ({
+      название: sg.genre,
+      основной_стиль: sg.mainStyle || null,
+      поджанр: sg.subGenre || null,
+    }));
+
+    // Собираем тональность
+    const tonality = key ? (keyMode ? `${key} ${keyMode}` : key) : "";
+
+    // Собираем инструменты
+    const instrumentsObj: Record<string, { тип: string; характер: string; роль: string }> = {};
+    instruments.forEach((inst, i) => {
+      const name = inst.category || `инструмент_${i + 1}`;
+      instrumentsObj[name] = {
+        тип: inst.category || "",
+        характер: inst.subOption || "",
+        роль: "",
+      };
+    });
+
+    // Собираем структурные элементы
+    const structuralObj: Record<string, string> = {
+      контекст: context,
+    };
+    structuralElements.forEach((el, i) => {
+      const keyName = el.element || `элемент_${i + 1}`;
+      structuralObj[keyName] = el.description;
+    });
+
+    const pseudoJson = {
+      информация_о_треке: {
+        жанр: genresArr,
+        темп: tempo || "",
+        тональность: tonality,
+        размерность: timeSignature,
+      },
+      инструменты: instrumentsObj,
+      вокал: {
+        тип: "",
+        тембр: "",
+        манера_исполнения: "",
+        обработка_и_эффекты: "",
+      },
+      текст: {
+        куплет1: "",
+        припев1: "",
+        куплет2: "",
+        бридж: "",
+        аутро: "",
+      },
+      техники_продакшена: {
+        запись: recording,
+        методы: methods ? [methods] : [],
+      },
+      настроение_и_энергия: {
+        основное_настроение: mood,
+        уровень_энергии: energy,
+        характер: character,
+        атмосфера: atmosphere,
+      },
+      структурные_элементы: structuralObj,
+    };
+
+    return (
+      `Создай из этого псевдо-json промпт для генерации музыки.\n\n` +
+      JSON.stringify(pseudoJson, null, 2)
+    );
+  };
+
   // Копирование в буфер
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText("Тестовый вжух!");
+      const text = buildPrompt();
+      await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
