@@ -59,6 +59,19 @@ export default function App() {
   const [context, setContext] = useState<string>("");
   const [structuralElements, setStructuralElements] = useState<StructuralElement[]>([]);
 
+  // Копирование в буфер
+  const [copied, setCopied] = useState<boolean>(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("Тестовый вжух!");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Не удалось скопировать:", err);
+    }
+  };
+
   // Обработчики для жанров (массив)
   const toggleGenre = (genre: string) => {
     setGenres((prev) =>
@@ -117,15 +130,17 @@ export default function App() {
   return (
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
       {/* Header */}
-      <header className="w-full py-6 px-6 flex items-center gap-5" style={{ backgroundColor: "#05386b" }}>
-        <img src="/logo_mus.svg" alt="Логотип" className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0" />
-        <div>
-          <h1 className="text-3xl md:text-5xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>
-            МузПромптВайб
-          </h1>
-          <p className="mt-1 text-base md:text-lg tracking-wider" style={{ color: "#8ee4af" }}>
-            Выбрал. Выбрал. Отправил.
-          </p>
+      <header className="w-full py-6 px-6 md:px-40" style={{ backgroundColor: "#05386b" }}>
+        <div className="max-w-4xl mx-auto flex items-center gap-5">
+          <img src="/logo_mus.svg" alt="Логотип" className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0" />
+          <div>
+            <h1 className="text-3xl md:text-5xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>
+              МузПромптВайб
+            </h1>
+            <p className="mt-1 text-base md:text-lg tracking-wider" style={{ color: "#8ee4af" }}>
+              Выбрал. Выбрал. Отправил.
+            </p>
+          </div>
         </div>
       </header>
 
@@ -450,6 +465,17 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      {/* Кнопка Вжух */}
+      <section className="max-w-4xl mx-auto px-6 pb-10">
+        <button
+          onClick={handleCopy}
+          className="w-full py-8 text-3xl md:text-4xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98]"
+          style={{ backgroundColor: "#05386b", color: "#edf5e1" }}
+        >
+          {copied ? "✓ Скопировано!" : "Вжух!"}
+        </button>
+      </section>
 
       {/* Footer */}
       <footer className="text-center py-8 text-sm" style={{ borderTop: "1px solid #8ee4af", color: "#05386b" }}>
