@@ -472,7 +472,7 @@ export default function App() {
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
       <header className="w-full py-6 px-6 md:px-40" style={{ backgroundColor: "#05386b" }}>
         <div className="max-w-4xl mx-auto flex items-center gap-5">
-          <img src="/logo_mus.svg" alt="Логотип" className="w-20 h-20 md:w-40 md:h-40 flex-shrink-0" />
+          <img src="./logo_mus.svg" alt="Логотип" className="w-20 h-20 md:w-40 md:h-40 flex-shrink-0" />
           <div>
             <h1 className="text-3xl md:text-5xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>МузПромптВайб</h1>
             <p className="mt-1 text-base md:text-lg tracking-wider" style={{ color: "#8ee4af" }}>Выбрал. Выбрал. Отправил.</p>
