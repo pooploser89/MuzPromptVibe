@@ -118,7 +118,7 @@ export default function App() {
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
       {/* Header */}
       <header className="w-full py-6 px-6 flex items-center gap-5" style={{ backgroundColor: "#05386b" }}>
-        <img src="/images/logo_mus.svg" alt="Логотип" className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0" />
+        <img src="/logo_mus.svg" alt="Логотип" className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0" />
         <div>
           <h1 className="text-3xl md:text-5xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>
             МузПромптВайб
