@@ -3,8 +3,64 @@ import { useState } from "react";
 // Все ноты включая полутона
 const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
+// Данные жанров
+interface GenreData {
+  description: string;
+  mainStyles: string[];
+  subGenres: string[];
+}
+
+const GENRES_DATA: Record<string, GenreData> = {
+  "Поп-музыка": {
+    description: "Чистая, мелодичная, с акцентом на вокал и хуки.",
+    mainStyles: ["Pop", "Indie Pop", "Synth-pop", "Dream Pop", "Electropop"],
+    subGenres: ["Chamber Pop", "K-Pop", "Europop", "Dance-pop", "Bedroom Pop", "Lo-fi Pop"],
+  },
+  "Рок и Альтернатива": {
+    description: "Энергия, живые инструменты, гитарные риффы.",
+    mainStyles: ["Alternative Rock", "Indie Rock", "Pop Rock", "Classic Rock"],
+    subGenres: ["Garage Rock", "Post-Punk Revival", "Shoegaze", "Grunge", "Math Rock", "Pop-Punk", "Surf Rock", "Heartland Rock", "Arena Rock"],
+  },
+  "Электронная музыка": {
+    description: "Синтезаторы, драм-машины, атмосферность или танцевальность.",
+    mainStyles: ["Electronic", "House", "Techno", "Synthwave", "Ambient"],
+    subGenres: ["Deep House", "Tech House", "Lo-Fi House", "Drum and Bass (DnB)", "IDM (Intelligent Dance Music)", "Glitch", "Downtempo", "Chillwave", "Vaporwave", "Trance"],
+  },
+  "Хип-хоп и Рэп": {
+    description: "Ритмичный вокал, биты, семплы.",
+    mainStyles: ["Hip-Hop", "Rap", "Trap"],
+    subGenres: ["Lo-Fi Hip Hop", "Boom Bap", "Cloud Rap", "Drill", "Conscious Hip-Hop", "Jazz Rap", "Phonk"],
+  },
+  "R&B, Соул и Фанк": {
+    description: "Грув, эмоциональный вокал, ритмичная основа.",
+    mainStyles: ["R&B", "Soul", "Funk", "Neo-Soul"],
+    subGenres: ["Contemporary R&B", "Motown", "Quiet Storm", "P-Funk", "Alternative R&B"],
+  },
+  "Фолк и Акустика": {
+    description: "Органическое звучание, струнные, интимная атмосфера.",
+    mainStyles: ["Folk", "Indie Folk", "Acoustic", "Singer-Songwriter"],
+    subGenres: ["Americana", "Country Folk", "Celtic", "Chamber Folk", "Bluegrass", "Acoustic Pop"],
+  },
+  "Кинематографичная и Инструментальная": {
+    description: "Эпичность, саундтрековость, отсутствие вокала (или минимальный).",
+    mainStyles: ["Cinematic", "Orchestral", "Soundtrack", "Ambient"],
+    subGenres: ["Epic Music", "Neo-Classical", "Dark Ambient", "Spaghetti Western", "Hans Zimmer Style", "Post-Rock (инструментальный)"],
+  },
+  "Джаз и Блюз": {
+    description: "Импровизация, сложные гармонии, «живое» звучание.",
+    mainStyles: ["Jazz", "Blues", "Blues Rock"],
+    subGenres: ["Smooth Jazz", "Jazz Fusion", "Cool Jazz", "Delta Blues", "Chicago Blues", "Swing"],
+  },
+  "Метал и Тяжелая музыка": {
+    description: "Высокая энергия, дисторшн, агрессивная подача.",
+    mainStyles: ["Heavy Metal", "Hard Rock"],
+    subGenres: ["Metalcore", "Doom Metal", "Stoner Rock", "Industrial Metal", "Symphonic Metal"],
+  },
+};
+
+const GENRE_KEYS = Object.keys(GENRES_DATA);
+
 // Временные данные для списков
-const GENRE_OPTIONS = ["Жанр 1", "Жанр 2", "Жанр 3", "Жанр 4"];
 const INSTRUMENT_CATEGORIES = ["Категория 1", "Категория 2", "Категория 3", "Категория 4"];
 const RECORDING_OPTIONS = ["Запись 1", "Запись 2", "Запись 3", "Запись 4"];
 const METHODS_OPTIONS = ["Метод 1", "Метод 2", "Метод 3", "Метод 4"];
@@ -34,9 +90,24 @@ interface StructuralElement {
   description: string;
 }
 
+interface SelectedGenre {
+  genre: string;
+  mainStyle: string;
+  subGenre: string;
+}
+
+// Сообщение в зависимости от количества жанров
+function getGenreMessage(count: number): string {
+  if (count === 0) return "";
+  if (count <= 2) return "Отлично!";
+  if (count === 3) return "Ух, очень необычно!";
+  if (count <= 5) return "Такого мир еще не слышал";
+  return "Зря, зря";
+}
+
 export default function App() {
   // Информация о треке
-  const [genres, setGenres] = useState<string[]>([]);
+  const [selectedGenres, setSelectedGenres] = useState<SelectedGenre[]>([]);
   const [tempo, setTempo] = useState<string>("");
   const [key, setKey] = useState<string>("");
   const [keyMode, setKeyMode] = useState<string>("");
@@ -62,20 +133,26 @@ export default function App() {
   // Копирование в буфер
   const [copied, setCopied] = useState<boolean>(false);
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText("Тестовый вжух!");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Не удалось скопировать:", err);
-    }
+  // Обработчики для жанров
+  const toggleGenre = (genre: string) => {
+    setSelectedGenres((prev) => {
+      const exists = prev.find((g) => g.genre === genre);
+      if (exists) {
+        return prev.filter((g) => g.genre !== genre);
+      }
+      return [...prev, { genre, mainStyle: "", subGenre: "" }];
+    });
   };
 
-  // Обработчики для жанров (массив)
-  const toggleGenre = (genre: string) => {
-    setGenres((prev) =>
-      prev.includes(genre) ? prev.filter((g) => g !== genre) : [...prev, genre]
+  const updateGenreMainStyle = (genre: string, mainStyle: string) => {
+    setSelectedGenres((prev) =>
+      prev.map((g) => (g.genre === genre ? { ...g, mainStyle, subGenre: "" } : g))
+    );
+  };
+
+  const updateGenreSubGenre = (genre: string, subGenre: string) => {
+    setSelectedGenres((prev) =>
+      prev.map((g) => (g.genre === genre ? { ...g, subGenre } : g))
     );
   };
 
@@ -127,6 +204,19 @@ export default function App() {
     setStructuralElements(updated);
   };
 
+  // Копирование в буфер
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("Тестовый вжух!");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Не удалось скопировать:", err);
+    }
+  };
+
+  const genreMessage = getGenreMessage(selectedGenres.length);
+
   return (
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
       {/* Header */}
@@ -148,21 +238,28 @@ export default function App() {
       <main className="max-w-4xl mx-auto px-6 py-10">
         {/* 1. Информация о треке */}
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4 pb-2" style={{ color: "#05386b", borderBottom: "2px solid #379683" }}>
-            Информация о треке
-          </h2>
+          <div className="flex items-center gap-3 mb-4 pb-2" style={{ borderBottom: "2px solid #379683" }}>
+            <h2 className="text-2xl font-bold" style={{ color: "#05386b" }}>
+              Информация о треке
+            </h2>
+            {genreMessage && (
+              <span className="text-sm font-semibold" style={{ color: "#8ee4af" }}>
+                {genreMessage}
+              </span>
+            )}
+          </div>
 
           {/* 1.1 Жанр */}
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Жанр</label>
             <div className="flex flex-wrap gap-2">
-              {GENRE_OPTIONS.map((genre) => (
+              {GENRE_KEYS.map((genre) => (
                 <button
                   key={genre}
                   onClick={() => toggleGenre(genre)}
                   className="px-4 py-2 rounded-full border text-sm font-medium transition-all"
                   style={
-                    genres.includes(genre)
+                    selectedGenres.find((g) => g.genre === genre)
                       ? { backgroundColor: "#05386b", color: "#edf5e1", borderColor: "#05386b" }
                       : { backgroundColor: "#edf5e1", color: "#05386b", borderColor: "#8ee4af" }
                   }
@@ -171,6 +268,59 @@ export default function App() {
                 </button>
               ))}
             </div>
+
+            {/* Описания и подменю для выбранных жанров */}
+            {selectedGenres.map((sg) => {
+              const data = GENRES_DATA[sg.genre];
+              return (
+                <div
+                  key={sg.genre}
+                  className="mt-4 p-4 rounded-xl"
+                  style={{ backgroundColor: "#edf5e1", border: "1px solid #8ee4af" }}
+                >
+                  <h4 className="font-bold text-base mb-1" style={{ color: "#05386b" }}>
+                    {sg.genre}
+                  </h4>
+                  <p className="text-sm mb-3" style={{ color: "#379683" }}>
+                    {data.description}
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <div className="flex-1">
+                      <label className="block text-xs font-semibold mb-1" style={{ color: "#05386b" }}>
+                        Основные
+                      </label>
+                      <select
+                        value={sg.mainStyle}
+                        onChange={(e) => updateGenreMainStyle(sg.genre, e.target.value)}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none bg-white"
+                        style={{ borderColor: "#8ee4af", color: "#05386b" }}
+                      >
+                        <option value="">Выберите основной стиль</option>
+                        {data.mainStyles.map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="flex-1">
+                      <label className="block text-xs font-semibold mb-1" style={{ color: "#05386b" }}>
+                        Поджанры/стили
+                      </label>
+                      <select
+                        value={sg.subGenre}
+                        onChange={(e) => updateGenreSubGenre(sg.genre, e.target.value)}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none bg-white"
+                        style={{ borderColor: "#8ee4af", color: "#05386b" }}
+                      >
+                        <option value="">Выберите поджанр/стиль</option>
+                        {data.subGenres.map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* 1.2 Темп */}
