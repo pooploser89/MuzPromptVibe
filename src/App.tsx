@@ -771,7 +771,7 @@ export default function App() {
                 value={customMood}
                 onChange={(e) => setCustomMood(e.target.value)}
                 placeholder="Введите свой вариант"
-                className="w-full max-w-xs mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                className="w-full max-w-xs mt-3 px-4 py-2 border rounded-lg focus:outline-none"
                 style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
               />
             )}
@@ -791,7 +791,7 @@ export default function App() {
                 value={customEnergy}
                 onChange={(e) => setCustomEnergy(e.target.value)}
                 placeholder="Введите свой вариант"
-                className="w-full max-w-xs mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                className="w-full max-w-xs mt-3 px-4 py-2 border rounded-lg focus:outline-none"
                 style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
               />
             )}
@@ -832,7 +832,7 @@ export default function App() {
                 value={customAtmosphere}
                 onChange={(e) => setCustomAtmosphere(e.target.value)}
                 placeholder="Введите свой вариант"
-                className="w-full max-w-xs mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                className="w-full max-w-xs mt-3 px-4 py-2 border rounded-lg focus:outline-none"
                 style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
               />
             )}
