@@ -244,10 +244,12 @@ const STRUCTURAL_ELEMENTS = [
 ];
 
 // Вокал
+const OTHER_OPTION = "Другое";
+
 const VOCAL_GENDER = ["мужской", "женский", "дуэт (м/ж)", "дуэт (м/м или ж/ж)", "хор", "детский"];
-const VOCAL_TIMBRE = ["хриплый / с хрипотцой", "бархатный", "воздушный / эфирный", "пронзительный", "глубокий (бас/баритон)", "высокий (тенор/сопрано)", "с придыханием", "зернистый"];
-const VOCAL_MANNER = ["речитатив", "плавное легато", "эмоциональный надрыв", "шёпот", "скрим / гроул", "разговорная подача", "энергичная скандировка", "мелизматичная (с украшениями)"];
-const VOCAL_EFFECTS = ["двойное дублирование (double tracking)", "легкий автотюн", "агрессивный автотюн (T-Pain style)", "широкая реверберация (hall/plate)", "эффект телефона (band-pass filter)", "вокальный дисторшн", "эхо (delay)", "хорус"];
+const VOCAL_TIMBRE = ["хриплый / с хрипотцой", "бархатный", "воздушный / эфирный", "пронзительный", "глубокий (бас/баритон)", "высокий (тенор/сопрано)", "с придыханием", "зернистый", OTHER_OPTION];
+const VOCAL_MANNER = ["речитатив", "плавное легато", "эмоциональный надрыв", "шёпот", "скрим / гроул", "разговорная подача", "энергичная скандировка", "мелизматичная (с украшениями)", OTHER_OPTION];
+const VOCAL_EFFECTS = ["двойное дублирование (double tracking)", "легкий автотюн", "агрессивный автотюн (T-Pain style)", "широкая реверберация (hall/plate)", "эффект телефона (band-pass filter)", "вокальный дисторшн", "эхо (delay)", "хорус", OTHER_OPTION];
 
 interface SelectedGenre {
   genre: string;
@@ -298,6 +300,18 @@ export default function App() {
   const [showVocal, setShowVocal] = useState<boolean>(false);
   const [vocals, setVocals] = useState<Vocal[]>([]);
   const [copied, setCopied] = useState<boolean>(false);
+  
+  // Состояния для пользовательских значений "Другое"
+  const [customGenreMainStyle, setCustomGenreMainStyle] = useState<Record<string, string>>({});
+  const [customGenreSubGenre, setCustomGenreSubGenre] = useState<Record<string, string>>({});
+  const [customInstrumentSubOption, setCustomInstrumentSubOption] = useState<Record<number, string>>({});
+  const [customRecording, setCustomRecording] = useState<string>("");
+  const [customMood, setCustomMood] = useState<string>("");
+  const [customEnergy, setCustomEnergy] = useState<string>("");
+  const [customAtmosphere, setCustomAtmosphere] = useState<string>("");
+  const [customVocalTimbre, setCustomVocalTimbre] = useState<Record<number, string>>({});
+  const [customVocalManner, setCustomVocalManner] = useState<Record<number, string>>({});
+  const [customVocalEffects, setCustomVocalEffects] = useState<Record<number, string>>({});
 
   const toggleGenre = (genre: string) => {
     setSelectedGenres((prev) => {
@@ -309,10 +323,24 @@ export default function App() {
 
   const updateGenreMainStyle = (genre: string, mainStyle: string) => {
     setSelectedGenres((prev) => prev.map((g) => (g.genre === genre ? { ...g, mainStyle, subGenre: "" } : g)));
+    if (mainStyle !== OTHER_OPTION) {
+      setCustomGenreMainStyle((prev) => {
+        const next = { ...prev };
+        delete next[genre];
+        return next;
+      });
+    }
   };
 
   const updateGenreSubGenre = (genre: string, subGenre: string) => {
     setSelectedGenres((prev) => prev.map((g) => (g.genre === genre ? { ...g, subGenre } : g)));
+    if (subGenre !== OTHER_OPTION) {
+      setCustomGenreSubGenre((prev) => {
+        const next = { ...prev };
+        delete next[genre];
+        return next;
+      });
+    }
   };
 
   const handleTempoChange = (value: string) => {
@@ -348,6 +376,13 @@ export default function App() {
     const updated = [...instruments];
     updated[index] = { ...updated[index], subOption };
     setInstruments(updated);
+    if (subOption !== OTHER_OPTION) {
+      setCustomInstrumentSubOption((prev) => {
+        const next = { ...prev };
+        delete next[index];
+        return next;
+      });
+    }
   };
 
   const toggleCharacter = (char: string) => {
@@ -386,6 +421,27 @@ export default function App() {
     const updated = [...vocals];
     updated[index] = { ...updated[index], [field]: value };
     setVocals(updated);
+    if (value !== OTHER_OPTION) {
+      if (field === "timbre") {
+        setCustomVocalTimbre((prev) => {
+          const next = { ...prev };
+          delete next[index];
+          return next;
+        });
+      } else if (field === "manner") {
+        setCustomVocalManner((prev) => {
+          const next = { ...prev };
+          delete next[index];
+          return next;
+        });
+      } else if (field === "effects") {
+        setCustomVocalEffects((prev) => {
+          const next = { ...prev };
+          delete next[index];
+          return next;
+        });
+      }
+    }
   };
 
   const buildPrompt = (): string => {
@@ -393,8 +449,12 @@ export default function App() {
     if (selectedGenres.length > 0) {
       infoTrack.жанр = selectedGenres.map((sg) => {
         const obj: Record<string, string> = { название: sg.genre };
-        if (sg.mainStyle) obj.основной_стиль = sg.mainStyle;
-        if (sg.subGenre) obj.поджанр = sg.subGenre;
+        if (sg.mainStyle) {
+          obj.основной_стиль = sg.mainStyle === OTHER_OPTION ? (customGenreMainStyle[sg.genre] || "") : sg.mainStyle;
+        }
+        if (sg.subGenre) {
+          obj.поджанр = sg.subGenre === OTHER_OPTION ? (customGenreSubGenre[sg.genre] || "") : sg.subGenre;
+        }
         return obj;
       });
     }
@@ -406,7 +466,8 @@ export default function App() {
     const instrumentsObj: Record<string, Record<string, string>> = {};
     instruments.forEach((inst, i) => {
       if (inst.category || inst.subOption) {
-        const name = inst.subOption || `инструмент_${i + 1}`;
+        const subOptionValue = inst.subOption === OTHER_OPTION ? (customInstrumentSubOption[i] || "") : inst.subOption;
+        const name = subOptionValue || `инструмент_${i + 1}`;
         const obj: Record<string, string> = {};
         if (inst.category) obj.тип = inst.category;
         instrumentsObj[name] = obj;
@@ -414,14 +475,22 @@ export default function App() {
     });
 
     const techniques: Record<string, unknown> = {};
-    if (recording) techniques.запись = recording;
+    if (recording) {
+      techniques.запись = recording === OTHER_OPTION ? customRecording : recording;
+    }
     if (methods.length > 0) techniques.методы = methods;
 
     const moodEnergy: Record<string, unknown> = {};
-    if (mood) moodEnergy.основное_настроение = mood;
-    if (energy) moodEnergy.уровень_энергии = energy;
+    if (mood) {
+      moodEnergy.основное_настроение = mood === OTHER_OPTION ? customMood : mood;
+    }
+    if (energy) {
+      moodEnergy.уровень_энергии = energy === OTHER_OPTION ? customEnergy : energy;
+    }
     if (character.length > 0) moodEnergy.характер = character;
-    if (atmosphere) moodEnergy.атмосфера = atmosphere;
+    if (atmosphere) {
+      moodEnergy.атмосфера = atmosphere === OTHER_OPTION ? customAtmosphere : atmosphere;
+    }
 
     const structural: Record<string, string> = {};
     if (context) structural.контекст = context;
@@ -435,9 +504,15 @@ export default function App() {
         const name = `вокал_${i + 1}`;
         const obj: Record<string, string> = {};
         if (v.gender) obj.пол = v.gender;
-        if (v.timbre) obj.тембр = v.timbre;
-        if (v.manner) obj.манера_исполнения = v.manner;
-        if (v.effects) obj.обработка_и_эффекты = v.effects;
+        if (v.timbre) {
+          obj.тембр = v.timbre === OTHER_OPTION ? (customVocalTimbre[i] || "") : v.timbre;
+        }
+        if (v.manner) {
+          obj.манера_исполнения = v.manner === OTHER_OPTION ? (customVocalManner[i] || "") : v.manner;
+        }
+        if (v.effects) {
+          obj.обработка_и_эффекты = v.effects === OTHER_OPTION ? (customVocalEffects[i] || "") : v.effects;
+        }
         vocalObj[name] = obj;
       }
     });
@@ -453,7 +528,7 @@ export default function App() {
     return `Создай из этого псевдо-json промпты для генерации музыки на русском и английском. В ответе напиши только промпты, выведи их в отдельных полях с удобной кнопкой копирования.\n\n${JSON.stringify(pseudoJson, null, 2)}`;
   };
 
-  const promptText = useMemo(() => buildPrompt(), [selectedGenres, tempo, key, keyMode, timeSignature, instruments, recording, methods, mood, energy, character, atmosphere, context, structuralElements, vocals]);
+  const promptText = useMemo(() => buildPrompt(), [selectedGenres, tempo, key, keyMode, timeSignature, instruments, recording, methods, mood, energy, character, atmosphere, context, structuralElements, vocals, customGenreMainStyle, customGenreSubGenre, customInstrumentSubOption, customRecording, customMood, customEnergy, customAtmosphere, customVocalTimbre, customVocalManner, customVocalEffects]);
 
   const handleCopy = async () => {
     try {
@@ -518,14 +593,36 @@ export default function App() {
                       <select value={sg.mainStyle} onChange={(e) => updateGenreMainStyle(sg.genre, e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                         <option value="">Выберите основной стиль</option>
                         {data.mainStyles.map((s) => <option key={s} value={s}>{s}</option>)}
+                        <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
                       </select>
+                      {sg.mainStyle === OTHER_OPTION && (
+                        <input
+                          type="text"
+                          value={customGenreMainStyle[sg.genre] || ""}
+                          onChange={(e) => setCustomGenreMainStyle((prev) => ({ ...prev, [sg.genre]: e.target.value }))}
+                          placeholder="Введите свой вариант"
+                          className="w-full mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                          style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+                        />
+                      )}
                     </div>
                     <div className="flex-1">
                       <label className="block text-xs font-semibold mb-1" style={{ color: "#05386b" }}>Поджанры/стили</label>
                       <select value={sg.subGenre} onChange={(e) => updateGenreSubGenre(sg.genre, e.target.value)} className="w-full px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                         <option value="">Выберите поджанр/стиль</option>
                         {data.subGenres.map((s) => <option key={s} value={s}>{s}</option>)}
+                        <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
                       </select>
+                      {sg.subGenre === OTHER_OPTION && (
+                        <input
+                          type="text"
+                          value={customGenreSubGenre[sg.genre] || ""}
+                          onChange={(e) => setCustomGenreSubGenre((prev) => ({ ...prev, [sg.genre]: e.target.value }))}
+                          placeholder="Введите свой вариант"
+                          className="w-full mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                          style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+                        />
+                      )}
                     </div>
                   </div>
                 </div>
@@ -579,7 +676,18 @@ export default function App() {
                       const desired = isSubcategoryDesired(sub);
                       return <option key={sub.name} value={sub.name}>{desired ? `★ ${sub.name}` : sub.name}</option>;
                     })}
+                    <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
                   </select>
+                  {instrument.subOption === OTHER_OPTION && (
+                    <input
+                      type="text"
+                      value={customInstrumentSubOption[index] || ""}
+                      onChange={(e) => setCustomInstrumentSubOption((prev) => ({ ...prev, [index]: e.target.value }))}
+                      placeholder="Введите свой вариант"
+                      className="px-4 py-2 border rounded-lg focus:outline-none min-w-[180px]"
+                      style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+                    />
+                  )}
                   {selectedSub && <p className="text-xs mt-1 max-w-[200px] italic font-normal" style={{ color: "#05386b" }}>{selectedSub.description}</p>}
                 </div>
               );
@@ -594,12 +702,23 @@ export default function App() {
 
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-2" style={{ color: "#05386b" }}>Запись</label>
-            <div className="flex items-start gap-3">
-              <select value={recording} onChange={(e) => setRecording(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+            <div className="flex items-start gap-3 flex-wrap">
+              <select value={recording} onChange={(e) => { setRecording(e.target.value); if (e.target.value !== OTHER_OPTION) setCustomRecording(""); }} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                 <option value="">Выберите запись</option>
                 {RECORDING_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
+                <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
               </select>
-              {recording && <p className="text-sm pt-2 max-w-md italic font-normal" style={{ color: "#05386b" }}>{RECORDING_OPTIONS.find((r) => r.name === recording)?.description}</p>}
+              {recording === OTHER_OPTION && (
+                <input
+                  type="text"
+                  value={customRecording}
+                  onChange={(e) => setCustomRecording(e.target.value)}
+                  placeholder="Введите свой вариант"
+                  className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none"
+                  style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+                />
+              )}
+              {recording && recording !== OTHER_OPTION && <p className="text-sm pt-2 max-w-md italic font-normal" style={{ color: "#05386b" }}>{RECORDING_OPTIONS.find((r) => r.name === recording)?.description}</p>}
             </div>
           </div>
 
@@ -641,19 +760,41 @@ export default function App() {
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Основное настроение</label>
             <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Главная эмоция</p>
-            <select value={mood} onChange={(e) => setMood(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+            <select value={mood} onChange={(e) => { setMood(e.target.value); if (e.target.value !== OTHER_OPTION) setCustomMood(""); }} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите настроение</option>
               {MOOD_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
+              <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
             </select>
+            {mood === OTHER_OPTION && (
+              <input
+                type="text"
+                value={customMood}
+                onChange={(e) => setCustomMood(e.target.value)}
+                placeholder="Введите свой вариант"
+                className="w-full max-w-xs mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+              />
+            )}
           </div>
 
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Уровень энергии</label>
             <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Как энергия ведет себя в треке</p>
-            <select value={energy} onChange={(e) => setEnergy(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+            <select value={energy} onChange={(e) => { setEnergy(e.target.value); if (e.target.value !== OTHER_OPTION) setCustomEnergy(""); }} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите уровень</option>
               {ENERGY_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
+              <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
             </select>
+            {energy === OTHER_OPTION && (
+              <input
+                type="text"
+                value={customEnergy}
+                onChange={(e) => setCustomEnergy(e.target.value)}
+                placeholder="Введите свой вариант"
+                className="w-full max-w-xs mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+              />
+            )}
           </div>
 
           <div className="mb-4">
@@ -680,10 +821,21 @@ export default function App() {
           <div className="mb-4">
             <label className="block text-sm font-semibold mb-1" style={{ color: "#05386b" }}>Атмосфера</label>
             <p className="text-xs mb-2 italic font-normal" style={{ color: "#05386b" }}>Короткая визуальная или сенсорная зарисовка сцены</p>
-            <select value={atmosphere} onChange={(e) => setAtmosphere(e.target.value)} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
+            <select value={atmosphere} onChange={(e) => { setAtmosphere(e.target.value); if (e.target.value !== OTHER_OPTION) setCustomAtmosphere(""); }} className="w-full max-w-xs px-4 py-2 border rounded-lg focus:outline-none bg-white" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
               <option value="">Выберите атмосферу</option>
               {ATMOSPHERE_OPTIONS.map((opt) => <option key={opt.name} value={opt.name}>{opt.name}</option>)}
+              <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
             </select>
+            {atmosphere === OTHER_OPTION && (
+              <input
+                type="text"
+                value={customAtmosphere}
+                onChange={(e) => setCustomAtmosphere(e.target.value)}
+                placeholder="Введите свой вариант"
+                className="w-full max-w-xs mt-2 px-4 py-2 border rounded-lg focus:outline-none"
+                style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+              />
+            )}
           </div>
         </section>
 
@@ -739,14 +891,44 @@ export default function App() {
                     <option value="">Тембр</option>
                     {VOCAL_TIMBRE.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
+                  {vocal.timbre === OTHER_OPTION && (
+                    <input
+                      type="text"
+                      value={customVocalTimbre[index] || ""}
+                      onChange={(e) => setCustomVocalTimbre((prev) => ({ ...prev, [index]: e.target.value }))}
+                      placeholder="Введите свой вариант"
+                      className="px-4 py-2 border rounded-lg focus:outline-none min-w-[150px]"
+                      style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+                    />
+                  )}
                   <select value={vocal.manner} onChange={(e) => updateVocal(index, "manner", e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                     <option value="">Манера исполнения</option>
                     {VOCAL_MANNER.map((m) => <option key={m} value={m}>{m}</option>)}
                   </select>
+                  {vocal.manner === OTHER_OPTION && (
+                    <input
+                      type="text"
+                      value={customVocalManner[index] || ""}
+                      onChange={(e) => setCustomVocalManner((prev) => ({ ...prev, [index]: e.target.value }))}
+                      placeholder="Введите свой вариант"
+                      className="px-4 py-2 border rounded-lg focus:outline-none min-w-[150px]"
+                      style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+                    />
+                  )}
                   <select value={vocal.effects} onChange={(e) => updateVocal(index, "effects", e.target.value)} className="px-4 py-2 border rounded-lg focus:outline-none bg-white min-w-[150px]" style={{ borderColor: "#8ee4af", color: "#05386b" }}>
                     <option value="">Обработка и эффекты</option>
                     {VOCAL_EFFECTS.map((ef) => <option key={ef} value={ef}>{ef}</option>)}
                   </select>
+                  {vocal.effects === OTHER_OPTION && (
+                    <input
+                      type="text"
+                      value={customVocalEffects[index] || ""}
+                      onChange={(e) => setCustomVocalEffects((prev) => ({ ...prev, [index]: e.target.value }))}
+                      placeholder="Введите свой вариант"
+                      className="px-4 py-2 border rounded-lg focus:outline-none min-w-[150px]"
+                      style={{ borderColor: "#8ee4af", backgroundColor: "#edf5e1", color: "#05386b" }}
+                    />
+                  )}
                 </div>
               ))}
               <button onClick={addVocal} className="w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold transition-colors self-start mt-1" style={{ backgroundColor: "#379683", color: "#edf5e1" }}>+</button>
