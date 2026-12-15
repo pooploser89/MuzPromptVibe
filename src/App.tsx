@@ -446,6 +446,7 @@ export default function App() {
 
   const buildPrompt = (): string => {
     const infoTrack: Record<string, unknown> = {};
+    infoTrack.инструментальный = showVocal ? "нет" : "да";
     if (selectedGenres.length > 0) {
       infoTrack.жанр = selectedGenres.map((sg) => {
         const obj: Record<string, string> = { название: sg.genre };
@@ -528,7 +529,7 @@ export default function App() {
     return `Создай из этого псевдо-json промпты для генерации музыки на русском и английском. В ответе напиши только промпты, выведи их в отдельных полях с удобной кнопкой копирования.\n\n${JSON.stringify(pseudoJson, null, 2)}`;
   };
 
-  const promptText = useMemo(() => buildPrompt(), [selectedGenres, tempo, key, keyMode, timeSignature, instruments, recording, methods, mood, energy, character, atmosphere, context, structuralElements, vocals, customGenreMainStyle, customGenreSubGenre, customInstrumentSubOption, customRecording, customMood, customEnergy, customAtmosphere, customVocalTimbre, customVocalManner, customVocalEffects]);
+  const promptText = useMemo(() => buildPrompt(), [selectedGenres, tempo, key, keyMode, timeSignature, instruments, recording, methods, mood, energy, character, atmosphere, context, structuralElements, vocals, showVocal, customGenreMainStyle, customGenreSubGenre, customInstrumentSubOption, customRecording, customMood, customEnergy, customAtmosphere, customVocalTimbre, customVocalManner, customVocalEffects]);
 
   const handleCopy = async () => {
     try {
@@ -544,13 +545,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-[#05386b]" style={{ backgroundColor: "#5cdb95" }}>
-      <header className="w-full py-3 px-6 md:px-40" style={{ backgroundColor: "#05386b" }}>
-        <div className="max-w-4xl mx-auto flex items-center justify-center md:justify-start gap-5">
-          <img src="./logo_mus.svg" alt="Логотип" className="hidden md:block w-20 h-20 md:w-40 md:h-40 flex-shrink-0" />
-          <div className="text-center md:text-left">
-            <h1 className="text-3xl md:text-5xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>МузПромптВайб</h1>
-            <p className="mt-1 text-base md:text-lg tracking-wider" style={{ color: "#8ee4af" }}>Выбрал. Выбрал. Отправил.</p>
-          </div>
+      <header className="w-full py-1.5 px-6 md:px-40" style={{ backgroundColor: "#05386b" }}>
+        <div className="max-w-4xl mx-auto text-center md:text-left">
+          <h1 className="text-2xl md:text-4xl font-bold tracking-wide" style={{ color: "#edf5e1" }}>МузПромптВайб</h1>
+          <p className="mt-0.5 text-sm md:text-base tracking-wider" style={{ color: "#8ee4af" }}>Выбрал. Выбрал. Отправил.</p>
         </div>
       </header>
 
